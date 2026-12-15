@@ -578,8 +578,8 @@
     "Eine römische Stadtgrenze hatte auch religiöse Bedeutung. Das Pomerium bezeichnete eine rituell bestimmte Grenze, deren Verlauf von dem einer Stadtmauer abweichen konnte. Wer beide Begriffe gleichsetzt, übersieht den Unterschied zwischen gebautem Schutz und sakraler Ordnung. Auch der Fund einer frühen Befestigung würde nur zeigen, dass Menschen eine Grenze bauten. Über den Tod eines bestimmten Mannes gäbe sie keine Auskunft.",
     "Vergleiche die beiden Todesfassungen. In welcher trägt der Gründer persönlich Verantwortung? Gib jeder Fassung eine eigene Schlagzeile.",
     [
-     "https://de.wikipedia.org/wiki/Pomerium",
-     "Pomerium"
+     "https://www.spektrum.de/news/rom-der-raetselhafte-ursprung-des-imperiums/2018929",
+     "Spektrum · Der rätselhafte Ursprung des Imperiums (Deutsch; Artikeltext abrufbar am 15.12.2026)"
     ]
    ],
    [
@@ -764,6 +764,10 @@
      [
       "https://de.wikipedia.org/wiki/Rhea_Silvia",
       "Lesen · Rhea Silvia"
+     ],
+     [
+      "https://www2.klett.de/sixcms/media.php/229/SI_ausf_L13.pdf#page=1",
+      "Lesen · Klett · Die Ursprünge Roms – Legende und Wirklichkeit (Deutsch, frei abrufbares PDF mit Stammbaum; geprüft 15.12.2026)"
      ],
      [
       "https://www.openstreetmap.org/#map=10/41.78/12.6",
@@ -2069,4 +2073,5 @@ panels[2].innerHTML=day(3)+chart+'<small>'+map[2]+(n===19||n===27||n===38?'':n>=
 panels[3].innerHTML=day(4);
 panels[4].innerHTML=day(5)+(n===2?'':art)+'<h3>Mindmap · '+mind[0]+'</h3>'+graph+'<textarea id="notes" aria-label="Deine persönlichen Notizen" placeholder="Deine persönlichen Notizen"></textarea>';
 panels[5].innerHTML=day(6)+'<h3>Wochenrückblick</h3><p>'+currentWeek.review+'</p><h3>Zum Weiterlesen · Zwei E-Books</h3>'+[book,currentWeek.second].map(r=>'<p>'+link(['https://www.amazon.de/dp/'+r[0],r[1]+' · Kindle bei Amazon.de'])+'<br>'+r[2]+'</p>').join('')+'<small>Die Leseaufträge nutzen teils denselben Band wie in einer früheren Woche. Die Verfügbarkeit der Kindle-Ausgaben bei Amazon.de konnte nicht bestätigt werden.</small><h3>Wissenstest (10 Fragen)</h3><div id="quiz"></div><p id="score" aria-live="polite"></p><button id="resetQuiz">Quiz zurücksetzen</button><p><label><input type="checkbox" id="done"> Woche abgeschlossen</label></p>';let answers={};function drawQuiz(){const host=$("quiz");host.replaceChildren();questions.forEach((q,i)=>{let f=document.createElement("fieldset");f.style.marginBottom="16px";let legend=document.createElement("legend");legend.textContent=(i+1)+". "+q[0];f.append(legend);[0,1,2].map(j=>(j+i)%3).forEach(j=>{let lab=document.createElement("label");lab.style.display="block";let radio=document.createElement("input");radio.type="radio";radio.name="quiz"+i;radio.checked=answers[i]===j;radio.onchange=()=>{answers[i]=j;drawQuiz()};lab.append(radio," "+q[j+1]);f.append(lab)});if(i in answers){let feedback=document.createElement("p");feedback.textContent=(answers[i]===0?"Richtig. ":"Nicht richtig. Lösung: "+q[1]+". ")+q[4];f.append(feedback)}host.append(f)});$("score").textContent=Object.values(answers).filter(v=>v===0).length+" von 10 richtig · "+Object.keys(answers).length+" beantwortet"}$("resetQuiz").onclick=()=>{answers={};drawQuiz()};drawQuiz();}  $("back").onclick=()=>location.hash="";$("prev").disabled=n===0;$("next").disabled=n===47;$("prev").onclick=()=>location.hash="w"+n;$("next").onclick=()=>location.hash="w"+(n+2);$("done").checked=!!done[k];$("done").onchange=()=>{done[k]=$("done").checked;try{localStorage.setItem("rom-progress",JSON.stringify(done))}catch(e){}update()};try{$("notes").value=localStorage.getItem("rom-notes-"+k)||""}catch(e){}$("notes").oninput=()=>{try{localStorage.setItem("rom-notes-"+k,$("notes").value)}catch(e){}};window.scrollTo(0,0)}window.addEventListener("hashchange",render);update();render();</script><!-- Qualitätsprüfung 2026-12-15, Woche 1: neue Forschung zur Tiberinsel eingearbeitet, Quiz korrigiert, fünf Quellen ergänzt. Offen: vollständige Altlinkprüfung, Bildlizenzen, Kindle-Verfügbarkeit, Medienwiedergabe und Live-Browserprüfung. -->
+<!-- Qualitätsprüfung 2026-12-15, Woche 2: Klett-Stammbaum und Spektrum-Fachartikel geprüft und integriert. Sieben Tageslektionen und zehn Quizfragen vorhanden; übrige Links, Bildlizenzen, Kindle und Live-Darstellung offen. -->
 </html>
